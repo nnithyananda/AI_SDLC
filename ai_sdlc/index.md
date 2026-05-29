@@ -20,10 +20,12 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 > See [[subproject-a-platform-spine]].
 
 ### Spine design
-- 📋 **[[2026-05-30-platform-spine-design]]** — consolidated spec *(for your review)*
-- [[spine-checkpoint-1-architecture]] ✅
-- [[spine-checkpoint-2-contracts]] ✅
-- [[spine-checkpoint-3-quality]] ✅
+- 📋 **[[2026-05-30-platform-spine-design]]** — consolidated spec ✅ approved
+- [[spine-checkpoint-1-architecture]] ✅ · [[spine-checkpoint-2-contracts]] ✅ · [[spine-checkpoint-3-quality]] ✅
+
+### Spine build plan
+- 🗺️ **[[spine-milestone-roadmap]]** — M0–M7 milestones
+- 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan *(ready to execute)*
 
 ## Sub-projects (Phase 1)
 - [[subproject-a-platform-spine]] ← building now
