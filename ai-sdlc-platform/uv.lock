@@ -40,7 +40,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.23" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.30" },
-    { name = "testcontainers", extras = ["postgresql"], marker = "extra == 'test'", specifier = ">=4.5" },
+    { name = "testcontainers", marker = "extra == 'test'", specifier = ">=4.5" },
 ]
 provides-extras = ["test"]
 
@@ -243,7 +243,7 @@ requires-dist = [
     { name = "httpx", marker = "extra == 'test'", specifier = ">=0.27" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.23" },
-    { name = "testcontainers", extras = ["postgresql"], marker = "extra == 'test'", specifier = ">=4.5" },
+    { name = "testcontainers", marker = "extra == 'test'", specifier = ">=4.5" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
 ]
 provides-extras = ["test"]
