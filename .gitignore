@@ -1,0 +1,26 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*~
+
+# Obsidian per-user UI state (keep config, ignore volatile workspace)
+ai_sdlc/.obsidian/workspace.json
+ai_sdlc/.obsidian/workspace-mobile.json
+
+# Python (future services)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Node / web (future)
+node_modules/
+dist/
+.vite/
+
+# Build / infra local state
+*.log
+.terraform/
+*.tfstate*

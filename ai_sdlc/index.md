@@ -1,0 +1,45 @@
+---
+title: AI-Orchestrated SDLC Platform — Build Knowledge Base
+type: moc
+tags: [home, moc]
+updated: 2026-05-30
+---
+
+# AI-Orchestrated SDLC Platform — Build Knowledge Base
+
+The persistent knowledge base for **building** Opteamix's AI-Orchestrated SDLC Platform.
+This vault tracks decisions, designs, and progress as we build the platform in slices.
+
+## Start here
+- [[decision-log]] — every choice made, with rationale (source of truth for "why")
+- [[phase-1-decomposition]] — the 8 buildable sub-projects (A–H) and build order
+- [[log]] — chronological build log
+
+## Current focus
+> **Slice 1 of Phase 1: the Platform Spine (production-grade walking skeleton).**
+> See [[subproject-a-platform-spine]].
+
+### Spine design
+- 📋 **[[2026-05-30-platform-spine-design]]** — consolidated spec *(for your review)*
+- [[spine-checkpoint-1-architecture]] ✅
+- [[spine-checkpoint-2-contracts]] ✅
+- [[spine-checkpoint-3-quality]] ✅
+
+## Sub-projects (Phase 1)
+- [[subproject-a-platform-spine]] ← building now
+- [[subproject-b-agent-runtime]]
+- [[subproject-c-governance-plane]]
+- [[subproject-d-knowledge-plane]]
+- [[subproject-e-eval-harness]]
+- [[subproject-f-five-agents]]
+- [[subproject-g-tenant-provisioning]]
+- [[subproject-h-integration-adapters]]
+
+## Key concepts
+- [[job-runner-abstraction]]
+- [[audit-hash-chain]]
+- [[tenant-isolation]]
+- [[provider-abstraction-layer]]
+
+## Reference
+- [[source-documents]] — BRD, TSD, Training Guide, strategy docs
