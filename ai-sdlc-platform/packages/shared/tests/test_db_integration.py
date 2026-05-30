@@ -9,6 +9,7 @@ async def test_check_database_true_against_real_pg(monkeypatch):
         import importlib
 
         from ai_sdlc_shared import config, db
+
         importlib.reload(config)
         importlib.reload(db)
 
