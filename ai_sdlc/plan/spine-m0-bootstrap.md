@@ -123,7 +123,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "pytest-asyncio>=0.23", "testcontainers[postgresql]>=4.5", "psycopg[binary]>=3.1"]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "testcontainers>=4.5", "psycopg[binary]>=3.1"]
 
 [build-system]
 requires = ["hatchling"]
@@ -148,7 +148,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "testcontainers[postgresql]>=4.5"]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "testcontainers>=4.5"]
 
 [build-system]
 requires = ["hatchling"]
@@ -160,7 +160,7 @@ packages = ["src/control_api"]
 
 - [ ] **Step 5: Resolve the workspace and verify it locks**
 
-Run: `uv sync --all-extras`
+Run: `uv sync --all-packages --all-extras`
 Expected: creates `.venv` and `uv.lock`; exits 0 with "Resolved N packages".
 
 - [ ] **Step 6: Commit**
@@ -677,7 +677,7 @@ def downgrade() -> None:
 - [ ] **Step 4: Add alembic + psycopg to shared deps and re-sync**
 
 Edit `packages/shared/pyproject.toml`: add `"alembic>=1.13"` and `"psycopg[binary]>=3.1"` to `dependencies`.
-Run: `uv sync --all-extras`
+Run: `uv sync --all-packages --all-extras`
 Expected: exits 0; alembic now importable.
 
 - [ ] **Step 5: Verify the migration applies against a throwaway Postgres**
@@ -842,7 +842,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
         with: { version: "0.4.x" }
-      - run: uv sync --all-extras
+      - run: uv sync --all-packages --all-extras
       - name: Lint
         run: uv run ruff check .
       - name: Format check

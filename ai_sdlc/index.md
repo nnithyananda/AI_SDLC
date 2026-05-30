@@ -25,7 +25,12 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ### Spine build plan
 - 🗺️ **[[spine-milestone-roadmap]]** — M0–M7 milestones
-- 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan *(ready to execute)*
+- 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan
+
+### Build progress & code knowledge base
+- 📈 **[[m0-progress]]** — live task/commit changelog (branch `spine/m0`)
+- 💻 **[[code-shared-package]]** — `ai_sdlc_shared` (config, models, db)
+- 💻 **[[code-control-api]]** — control-api service
 
 ## Sub-projects (Phase 1)
 - [[subproject-a-platform-spine]] ← building now
