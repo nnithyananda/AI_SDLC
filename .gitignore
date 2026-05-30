@@ -14,6 +14,7 @@ __pycache__/
 venv/
 .env
 .env.*
+!.env.example
 
 # Node / web (future)
 node_modules/
