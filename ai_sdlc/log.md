@@ -9,6 +9,12 @@ updated: 2026-05-30
 
 Newest entries at the top.
 
+## 2026-05-31 — M0 complete ✅ (branch spine/m0)
+- All 10 M0 tasks done; ✅ Task 5 `/healthz` (`a426e3e`), Task 6 `/readyz` tests (`9477d45`), Task 7 alembic (`702c38b`), Task 8 Dockerfile (`d436e5c`), Task 9 compose stack (`8854a48`), Task 10 CI (`d10ce95`).
+- Final independent review: **APPROVED_WITH_NITS**. Fixed the one important issue — CI workflow relocated to repo root with `working-directory` + `--frozen` (`c6da5f6`). Deferred nits recorded in [[m0-progress]].
+- M0 outcome: `docker compose up` → `/healthz`+`/readyz` 200; 7 tests green; ruff clean; image builds. Spine skeleton stands.
+- Next: expand & execute [[spine-milestone-roadmap|M1 — Auth & tenancy]].
+
 ## 2026-05-30 — M0 execution (branch spine/m0)
 - Began subagent-driven execution of [[spine-m0-bootstrap]]. Live tracker: [[m0-progress]]; code KB: [[code-shared-package]].
 - ✅ Task 1 bootstrap (`49545df`); fixed testcontainers extra (`4411f72`).

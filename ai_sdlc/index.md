@@ -17,6 +17,7 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ## Current focus
 > **Slice 1 of Phase 1: the Platform Spine (production-grade walking skeleton).**
+> **M0 (bootstrap + infra + CI) is complete ✅** on branch `spine/m0` — see [[m0-progress]]. Next: M1 (Auth & tenancy).
 > See [[subproject-a-platform-spine]].
 
 ### Spine design
@@ -25,7 +26,7 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ### Spine build plan
 - 🗺️ **[[spine-milestone-roadmap]]** — M0–M7 milestones
-- 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan
+- 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan ✅ executed
 
 ### Build progress & code knowledge base
 - 📈 **[[m0-progress]]** — live task/commit changelog (branch `spine/m0`)
