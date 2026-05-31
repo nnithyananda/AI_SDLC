@@ -572,7 +572,7 @@ git commit -m "test(control-api): cover /readyz db-up and db-down branches"
 ```ini
 # migrations/alembic.ini
 [alembic]
-script_location = .
+script_location = %(here)s
 sqlalchemy.url =
 [loggers]
 keys = root
@@ -710,7 +710,7 @@ git commit -m "feat(db): alembic env and initial M0 core-tables migration"
 ```dockerfile
 # services/control-api/Dockerfile
 FROM python:3.12-slim AS base
-COPY --from=ghcr.io/astral-sh/uv:0.4 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /usr/local/bin/uv
 ENV UV_SYSTEM_PYTHON=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
@@ -841,7 +841,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-        with: { version: "0.4.x" }
+        with: { version: "0.11.x" }
       - run: uv sync --all-packages --all-extras
       - name: Lint
         run: uv run ruff check .
