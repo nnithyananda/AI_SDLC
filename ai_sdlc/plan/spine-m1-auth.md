@@ -226,7 +226,7 @@ def make_token(keypair):
     priv, _ = keypair
 
     def _make(**overrides):
-        now = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+        now = dt.datetime.now(tz=dt.UTC)
         claims = {
             "sub": "user-1", "preferred_username": "alice",
             "iss": "https://kc/realms/ai-sdlc", "aud": "control-api",

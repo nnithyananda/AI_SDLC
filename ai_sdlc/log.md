@@ -9,6 +9,12 @@ updated: 2026-05-30
 
 Newest entries at the top.
 
+## 2026-06-01 — M1 Auth & tenancy (branch spine/m1)
+- Wrote [[spine-m1-auth]] plan; executing subagent-driven on branch `spine/m1`.
+- ✅ Task 1 `shared.auth` JWT+Principal (`79d80fb`); ✅ Task 2 control-api auth deps (`8bbd7f7`); ✅ Task 3 tenant-scoped endpoint + RBAC matrix (`dd684d5`); ✅ Task 4 Keycloak realm import + live smoke (`616c2d3`).
+- 17 unit/component tests green; Keycloak smoke: same-tenant 200, cross-tenant 403. See [[m1-progress]].
+- Plan fix: token timestamps were hard-coded in the past → switched to `now(tz=UTC)`.
+
 ## 2026-05-31 — M0 complete ✅ (branch spine/m0)
 - All 10 M0 tasks done; ✅ Task 5 `/healthz` (`a426e3e`), Task 6 `/readyz` tests (`9477d45`), Task 7 alembic (`702c38b`), Task 8 Dockerfile (`d436e5c`), Task 9 compose stack (`8854a48`), Task 10 CI (`d10ce95`).
 - Final independent review: **APPROVED_WITH_NITS**. Fixed the one important issue — CI workflow relocated to repo root with `working-directory` + `--frozen` (`c6da5f6`). Deferred nits recorded in [[m0-progress]].

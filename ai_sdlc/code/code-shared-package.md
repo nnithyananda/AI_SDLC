@@ -36,7 +36,16 @@ File: `packages/shared/src/ai_sdlc_shared/db.py` — async SQLAlchemy (asyncpg).
 - `check_database() -> bool` — runs `SELECT 1`; used by control-api `/readyz`. See [[code-control-api]].
 - Reset behavior: `importlib.reload(db)` clears `_engine` (tests rely on this).
 
+## Module: `ai_sdlc_shared.auth` *(M1)*
+File: `packages/shared/src/ai_sdlc_shared/auth.py` — Keycloak OIDC token verification (PyJWT, RS256).
+- `Principal(subject, username, roles: frozenset[str], tenant: str | None)` — frozen dataclass.
+- `principal_from_claims(claims)` — maps `realm_access.roles` → roles, custom `tenant` claim → tenant.
+- `decode_token(token, *, signing_key, audience, issuer)` — RS256 decode requiring `exp/iat/sub`.
+- `TokenVerifier(jwks_url?, audience?, issuer?)` — fetches signing key via `PyJWKClient`, returns a `Principal`. Defaults from `Settings.oidc_*`.
+- `Settings` gained `oidc_issuer`, `oidc_jwks_url`, `oidc_audience`. Consumed by [[code-control-api]] `deps.py`.
+
 ## Tests
 - `tests/test_config.py` — default + env override (unit).
+- `tests/test_auth.py` — RS256 sign/verify, audience rejection, tenant→None mapping (unit, Docker-free).
 - `tests/test_models.py` — `create_all` + defaults on in-memory SQLite (unit).
 - `tests/test_db_integration.py` — `check_database()` against a real `postgres:16-alpine` via testcontainers (needs Docker).

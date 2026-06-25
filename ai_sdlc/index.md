@@ -17,7 +17,7 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ## Current focus
 > **Slice 1 of Phase 1: the Platform Spine (production-grade walking skeleton).**
-> **M0 (bootstrap + infra + CI) is complete ✅** on branch `spine/m0` — see [[m0-progress]]. Next: M1 (Auth & tenancy).
+> **M0 complete ✅** (merged to `main`). **M1 (Auth & tenancy) functionally complete ✅** on branch `spine/m1` — see [[m1-progress]]. Next: M2 (Engagement lifecycle + Temporal).
 > See [[subproject-a-platform-spine]].
 
 ### Spine design
@@ -29,9 +29,10 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 - 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan ✅ executed
 
 ### Build progress & code knowledge base
-- 📈 **[[m0-progress]]** — live task/commit changelog (branch `spine/m0`)
-- 💻 **[[code-shared-package]]** — `ai_sdlc_shared` (config, models, db)
-- 💻 **[[code-control-api]]** — control-api service
+- 📈 **[[m0-progress]]** — M0 changelog (merged to `main`) · **[[m1-progress]]** — M1 changelog (branch `spine/m1`)
+- 🔨 **[[spine-m1-auth]]** — M1 plan (auth & tenancy)
+- 💻 **[[code-shared-package]]** — `ai_sdlc_shared` (config, models, db, **auth**)
+- 💻 **[[code-control-api]]** — control-api service (health, **auth deps, tenants**)
 
 ## Sub-projects (Phase 1)
 - [[subproject-a-platform-spine]] ← building now
