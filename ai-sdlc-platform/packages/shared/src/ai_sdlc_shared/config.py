@@ -6,6 +6,9 @@ class Settings(BaseSettings):
 
     environment: str = "local"
     database_url: str = "postgresql+asyncpg://aisdlc:aisdlc@localhost:5432/aisdlc"
+    oidc_issuer: str = "http://localhost:8080/realms/ai-sdlc"
+    oidc_jwks_url: str = "http://localhost:8080/realms/ai-sdlc/protocol/openid-connect/certs"
+    oidc_audience: str = "control-api"
 
 
 def get_settings() -> Settings:
