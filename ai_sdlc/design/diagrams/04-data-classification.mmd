@@ -1,0 +1,55 @@
+flowchart TB
+    IN([Incoming content<br/>BRD · code · docs · user input]):::input
+    CLS{{"Static Classifier<br/><i>at intake (BR-D-101)</i>"}}:::gate
+
+    IN --> CLS
+    CLS -->|T1 Public| T1
+    CLS -->|T2 Internal| T2
+    CLS -->|T3 Confidential| T3
+    CLS -->|T4 Restricted| T4
+
+    subgraph TIERS["Classified content"]
+        direction TB
+        T1["T1 — Public"]:::t1
+        T2["T2 — Internal"]:::t2
+        T3["T3 — Confidential"]:::t3
+        T4["T4 — Restricted"]:::t4
+    end
+
+    %% storage routing
+    T1 --> CTRL[("Control + tenant stores")]:::store
+    T2 --> CTRL
+    T3 --> TEN[("Tenant store only")]:::store
+    T4 --> TENK[("Tenant store only<br/>encrypt-at-rest<br/>per-tenant KMS CMK")]:::store
+
+    %% vector index ingestion filter
+    T1 --> VF{{"Vector-index<br/>ingestion filter<br/>(BR-F-1212)"}}:::gate
+    T2 --> VF
+    T3 --> VF
+    T4 -. blocked unless override .-> VF
+    VF --> VEC[("Per-tenant<br/>Vector Index")]:::store
+
+    %% provider boundary
+    RED{{"Pre-prompt redactor /<br/>T4 blocker (BR-D-104)"}}:::gate
+    T1 --> RED
+    T2 --> RED
+    T3 --> RED
+    T4 ==>|requires explicit<br/>per-record approval<br/>BR-D-102| RED
+
+    RED -->|T1 freely| PROV
+    RED -->|T2 with logging| PROV
+    RED -->|T3 under ZDR · logged + hashed| PROV
+    RED -.->|T4 DENY by default| STOP[["⛔ Not sent to provider"]]:::stop
+
+    PROV["Anthropic API<br/><i>(model provider boundary)</i>"]:::ext
+    PROV --> AUD[("Audit Log<br/>every model call<br/>hash-chained")]:::store
+
+    classDef input fill:#1f6feb,color:#fff,stroke:#0b3d91,stroke-width:1px;
+    classDef gate fill:#fff3cd,color:#3a2f11,stroke:#b8860b,stroke-width:1px;
+    classDef store fill:#e6ffed,color:#0b2e13,stroke:#2da44e,stroke-width:1px;
+    classDef ext fill:#f0f0f0,color:#222,stroke:#888,stroke-width:1px,stroke-dasharray:4 3;
+    classDef stop fill:#ffe3e3,color:#5a0b0b,stroke:#d1242f,stroke-width:1px;
+    classDef t1 fill:#e6ffed,color:#0b2e13,stroke:#2da44e;
+    classDef t2 fill:#ddf4ff,color:#0b2e3a,stroke:#1f6feb;
+    classDef t3 fill:#fff3cd,color:#3a2f11,stroke:#b8860b;
+    classDef t4 fill:#ffe3e3,color:#5a0b0b,stroke:#d1242f,stroke-width:2px;

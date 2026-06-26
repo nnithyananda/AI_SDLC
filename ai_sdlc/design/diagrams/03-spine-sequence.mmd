@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor TM as TM (human)
+    participant API as Control API
+    participant WF as Temporal Workflow
+    participant V as Vault
+    participant AG as Intake Analyst (Job)
+    participant CL as Anthropic API
+    participant GIT as Gitea (engagement repo)
+    participant AUD as Audit Log (Object Lock)
+    actor PA as Principal Architect
+
+    TM->>API: POST /v1/engagements {name, tenant}
+    API->>GIT: provision repo
+    API->>WF: start EngagementSpineWorkflow → engagement_id
+    TM->>API: POST /v1/engagements/{id}/intake
+    API->>WF: signal intake
+    WF->>V: issue tenant-scoped key
+    WF->>AG: spawn Intake Analyst (scoped identity, egress allow-list)
+    AG->>CL: real Claude call (read sample BRD)
+    CL-->>AG: draft spec
+    AG->>GIT: commit spec.yaml
+    AG->>AUD: hash-chained audit record (blobs → Object Lock)
+    WF-->>WF: state = AWAITING_APPROVAL (await "spec-approved")
+    PA->>API: POST /v1/engagements/{id}/spec/approve
+    API->>AUD: write approval record
+    API->>WF: signal "spec-approved"
+    WF-->>WF: engagement.status = spec-approved
+    TM->>API: GET /v1/audit?engagement_id=... → full chain

@@ -1,0 +1,58 @@
+flowchart TB
+    subgraph CONTROL["CONTROL PLANE (shared)"]
+        direction LR
+        UI["Web UI / CLI"]:::svc
+        API["Control API<br/><i>FastAPI</i>"]:::svc
+        AUTH["Auth / RBAC<br/><i>Keycloak / OIDC</i>"]:::svc
+        WF["Workflow / Orchestration<br/><i>Temporal</i>"]:::svc
+    end
+
+    subgraph AGENT["AGENT & KNOWLEDGE PLANE (shared) — the Opteamix Registry"]
+        direction LR
+        RT["Agent Runtime<br/><i>Claude Agent SDK · 11 agents</i>"]:::svc
+        KNOW["Knowledge Layer<br/><i>patterns · scaffolds · prompts</i>"]:::svc
+        RAG[("Vector Store / RAG<br/><i>pgvector · embeddings</i>")]:::store
+        EVAL["Eval Harness<br/><i>inspect-ai</i>"]:::svc
+    end
+
+    subgraph GOV["GOVERNANCE PLANE (shared)"]
+        direction LR
+        AUDIT[("Audit Log<br/><i>hash-chain · Object Lock</i>")]:::store
+        RISK["AI Risk Register"]:::svc
+        KILL["Kill Switch"]:::svc
+        APPR["Approval Workflows"]:::svc
+    end
+
+    subgraph TENANT["PER-TENANT LAYER (isolated per engagement)"]
+        direction LR
+        REPO[("Engagement Repo<br/><i>Gitea / GitHub</i>")]:::store
+        CLOUD["Cloud Account"]:::svc
+        SECRET[("Secrets Vault<br/><i>HashiCorp Vault ns</i>")]:::store
+        TVEC[("Vector Index<br/><i>pgvector schema</i>")]:::store
+        KEY["Anthropic API Key"]:::svc
+    end
+
+    EXT_AI["External:<br/>Anthropic API"]:::ext
+    EXT_CLIENT["External:<br/>Client systems<br/>(CI/CD, observability)"]:::ext
+
+    UI --> API
+    API --> AUTH
+    API --> WF
+    WF --> RT
+    RT --> KNOW
+    KNOW --> RAG
+    RT --> EVAL
+    RT --> AUDIT
+    WF --> APPR
+    API --> KILL
+
+    WF ==>|tenant_id scoped| TENANT
+    RT -->|per-tenant key + egress allow-list| KEY
+    KEY --> EXT_AI
+    RT --> REPO
+    REPO --> TVEC
+    TENANT --> EXT_CLIENT
+
+    classDef svc fill:#e8f0fe,color:#11213a,stroke:#1f6feb,stroke-width:1px;
+    classDef store fill:#e6ffed,color:#0b2e13,stroke:#2da44e,stroke-width:1px;
+    classDef ext fill:#f0f0f0,color:#222,stroke:#888,stroke-width:1px,stroke-dasharray:4 3;

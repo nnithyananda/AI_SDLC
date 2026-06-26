@@ -1,0 +1,56 @@
+flowchart LR
+    BRD([BRD Input]):::input
+
+    subgraph ORCH["AI SDLC + TLC · orchestration layer"]
+        direction TB
+        NEW["New / Base Project<br/><i>new build seeded by matched precedent</i>"]:::stage
+        QA["Conversational Q&A + Architecture Convo<br/><i>no-code · no-lock — non-blocking elicitation</i>"]:::stage
+        TSD["TSD<br/><i>technical spec · auto-generated</i>"]:::stage
+        TECH["Tech Stack<br/><i>library/DB + connector selection</i>"]:::stage
+        CONN["Connector<br/><i>git · postgres · azure · rabbitmq …</i>"]:::stage
+        PINIT["Project Initializer<br/><i>workspace init · dependency resolution</i>"]:::stage
+        CINIT["Codebase Initializer<br/><i>scaffold · structure generation</i>"]:::stage
+        NEW --> QA --> TSD --> TECH --> CONN --> PINIT --> CINIT
+    end
+
+    TLC["Admin / Maintain<br/><b>(TLC — Total Life Cycle)</b><br/>ops triage · evolve · re-scaffold"]:::maintain
+
+    BRD --> NEW
+    CINIT --> TLC
+    TLC -.->|change requests| BRD
+
+    %% non-blocking feedback loops
+    QA -.->|feedback| NEW
+    TSD -.->|feedback| QA
+
+    subgraph REG["Opteamix Registry · platform knowledge base"]
+        direction TB
+        STACKS["✓ Approved Tech Stacks<br/>.NET 10/C# · ASP.NET Core · MassTransit · Azure Functions<br/>React/TS · Node/Express · Natural/ADABAS · z/OS<br/>PostgreSQL · Redis/RabbitMQ · ADABAS/DB2 · Azure SQL"]:::reg
+        TMPL["◇ Project Templates<br/>Microservice · CQRS/event-sourced · Batch/ETL · Mainframe<br/>API gateway · Event-driven SaaS · TOGAF · NES domain<br/>BRD→TSD · Architecture canvas · Sprint plan · Audit trail"]:::reg
+        CONNS["⬡ Pre-built Connectors<br/>GitHub/GitLab · Azure DevOps · Jira · Bitbucket<br/>PostgreSQL · Redis · RabbitMQ/SB · ADABAS/DB2<br/>npm/NuGet · SonarQube · Dynatrace · Claude AI API"]:::reg
+        BASE["Base Project precedent<br/><i>prior delivery matching requirements</i>"]:::base
+        LLM["LLM · Claude Opus/Sonnet/Haiku"]:::llm
+        VDB[("Vector DB<br/>tech-stack patterns · Claude setup<br/>prompt library · prior deliveries")]:::llm
+        VDB --> BASE
+        VDB --- LLM
+    end
+
+    ADMIN["Admin / Maintainer<br/><i>registry config & maintenance</i>"]:::admin
+    ADMIN -.->|manages| REG
+
+    %% registry → flow feeds (clean, one purpose per edge)
+    TMPL -->|template| TSD
+    STACKS -->|approved| TECH
+    CONNS -->|provides| CONN
+    BASE ==>|reference architecture / ADRs| QA
+    BASE -.->|matched to BRD| NEW
+    LLM -. AI model context .-> QA
+    CINIT -. re-index / feedback .-> VDB
+
+    classDef input fill:#1f6feb,color:#fff,stroke:#0b3d91,stroke-width:1px;
+    classDef stage fill:#e8f0fe,color:#11213a,stroke:#1f6feb,stroke-width:1px;
+    classDef maintain fill:#fff3cd,color:#3a2f11,stroke:#b8860b,stroke-width:1px;
+    classDef reg fill:#e6ffed,color:#0b2e13,stroke:#2da44e,stroke-width:1px;
+    classDef base fill:#f3e6ff,color:#2a0b3a,stroke:#8250df,stroke-width:2px;
+    classDef llm fill:#ede7ff,color:#241257,stroke:#6f42c1,stroke-width:1px;
+    classDef admin fill:#f6f8fa,color:#222,stroke:#888,stroke-width:1px;

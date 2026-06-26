@@ -17,7 +17,7 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ## Current focus
 > **Slice 1 of Phase 1: the Platform Spine (production-grade walking skeleton).**
-> **M0 complete ✅** (merged to `main`). **M1 (Auth & tenancy) functionally complete ✅** on branch `spine/m1` — see [[m1-progress]]. Next: M2 (Engagement lifecycle + Temporal).
+> **M0 ✅ + M1 (Auth & tenancy) ✅ — both merged to `main`** (see [[m0-progress]], [[m1-progress]]). Next: **M2 (Engagement lifecycle + Temporal)**.
 > See [[subproject-a-platform-spine]].
 
 ### Spine design

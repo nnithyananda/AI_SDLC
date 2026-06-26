@@ -18,7 +18,7 @@ Tracker for executing [[spine-m1-auth]] on branch `spine/m1`. Code in `ai-sdlc-p
 | 3 | tenant-scoped endpoint + RBAC matrix tests | ✅ done | `dd684d5` |
 | 4 | Keycloak in Compose + realm import + auth smoke | ✅ done | `616c2d3` |
 
-> **M1 functionally complete ✅** — 17 unit/component tests green (Docker-free auth + RBAC); live Keycloak smoke: same-tenant **200**, cross-tenant **403**.
+> **M1 COMPLETE ✅ — merged to `main` and pushed** (commit `a994e9d`). 17 unit/component tests green (Docker-free auth + RBAC); live Keycloak smoke: same-tenant **200**, cross-tenant **403**. Verified security-critical: RS256-only, aud+iss validation, 401-before-403 ordering, tenant claim trusted only post-verification.
 
 ## What M1 delivered
 - **`shared.auth`**: `Principal(subject, username, roles, tenant)`, `decode_token`, `principal_from_claims`, `TokenVerifier` (RS256 via JWKS). OIDC settings added to `Settings`.
