@@ -316,7 +316,6 @@ dependencies = [
     { name = "fastapi" },
     { name = "temporalio" },
     { name = "uvicorn", extra = ["standard"] },
-    { name = "workflow-worker" },
 ]
 
 [package.optional-dependencies]
@@ -339,7 +338,6 @@ requires-dist = [
     { name = "temporalio", specifier = ">=1.7" },
     { name = "testcontainers", marker = "extra == 'test'", specifier = ">=4.5" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
-    { name = "workflow-worker", editable = "services/workflow-worker" },
 ]
 provides-extras = ["test"]
 

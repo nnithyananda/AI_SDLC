@@ -47,10 +47,10 @@ async def create_engagement(
         )
     )
     await session.commit()
-    from workflow_worker.workflows import EngagementSpineWorkflow  # noqa: PLC0415
-
+    # Start by workflow type name (string) to keep the control plane decoupled
+    # from the worker's code. The name matches @workflow.defn class name.
     await temporal.start_workflow(
-        EngagementSpineWorkflow.run,
+        "EngagementSpineWorkflow",
         args=[eid, body.tenant, body.name],
         id=wid,
         task_queue="engagement-spine",
@@ -92,9 +92,6 @@ async def approve_spec(
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "engagement not found")
     _check(principal, row.tenant_id, roles={"principal-architect"})
-    from workflow_worker.workflows import EngagementSpineWorkflow  # noqa: PLC0415
-
-    await temporal.get_workflow_handle(row.workflow_id).signal(
-        EngagementSpineWorkflow.spec_approved
-    )
+    # Signal by name (string) — no dependency on the worker package.
+    await temporal.get_workflow_handle(row.workflow_id).signal("spec_approved")
     return {"engagement_id": engagement_id, "decision": "approved"}

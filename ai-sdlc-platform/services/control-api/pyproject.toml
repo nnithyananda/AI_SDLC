@@ -4,7 +4,6 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
   "ai-sdlc-shared",
-  "workflow-worker",
   "fastapi>=0.111",
   "uvicorn[standard]>=0.30",
   "temporalio>=1.7",
