@@ -2,8 +2,10 @@ from collections.abc import AsyncIterator
 
 from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
+from temporalio.client import Client
 
 from ai_sdlc_shared.auth import Principal, TokenVerifier
+from ai_sdlc_shared.config import get_settings
 from ai_sdlc_shared.db import get_sessionmaker
 
 _verifier: TokenVerifier | None = None
@@ -54,3 +56,13 @@ def require(*roles: str):
         return principal
 
     return _dep
+
+
+_temporal: Client | None = None
+
+
+async def get_temporal_client() -> Client:
+    global _temporal
+    if _temporal is None:
+        _temporal = await Client.connect(get_settings().temporal_target)
+    return _temporal
