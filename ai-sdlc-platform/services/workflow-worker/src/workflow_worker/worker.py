@@ -4,7 +4,7 @@ from temporalio.client import Client
 from temporalio.worker import Worker
 
 from ai_sdlc_shared.config import get_settings
-from workflow_worker.activities import provision_repo, set_status
+from workflow_worker.activities import provision_repo, run_intake, set_status
 from workflow_worker.workflows import EngagementSpineWorkflow
 
 
@@ -15,7 +15,7 @@ async def main() -> None:
         client,
         task_queue=s.temporal_task_queue,
         workflows=[EngagementSpineWorkflow],
-        activities=[set_status, provision_repo],
+        activities=[set_status, provision_repo, run_intake],
     )
     await worker.run()
 

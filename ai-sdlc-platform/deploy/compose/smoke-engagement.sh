@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# End-to-end M2 smoke: create engagement -> workflow provisions a Gitea repo ->
-# awaiting_approval -> approve -> spec_approved.
+# End-to-end M3 smoke: create engagement -> provision Gitea repo -> run Intake
+# Analyst agent (writes spec.yaml) -> awaiting_approval -> approve -> spec_approved.
+# If ANTHROPIC_API_KEY is set it is seeded into Vault and the agent makes a real
+# Haiku call; otherwise the agent runs in fake mode.
 set -euo pipefail
 cd "$(dirname "$0")/../.."   # -> ai-sdlc-platform
 COMPOSE="docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env"
@@ -11,7 +13,7 @@ GT=http://localhost:3000
 cp -n deploy/compose/.env.example deploy/compose/.env 2>/dev/null || true
 
 echo "== bring up infra (worker started later, after we mint a Gitea token) =="
-$COMPOSE up -d --build postgres keycloak gitea temporal control-api
+$COMPOSE up -d --build postgres keycloak gitea temporal vault control-api
 
 echo "== wait for Gitea =="
 for _ in $(seq 1 60); do curl -fsS "$GT/api/v1/version" >/dev/null 2>&1 && break; sleep 2; done
@@ -22,6 +24,18 @@ $COMPOSE exec -T -u git gitea gitea admin user create --admin --username smokead
 TOKEN=$($COMPOSE exec -T -u git gitea gitea admin user generate-access-token --username smokeadmin \
   --raw --scopes write:organization,write:repository --token-name "smoke-$RANDOM" | tr -d '\r')
 echo "   token: ${TOKEN:0:6}..."
+
+echo "== build the agent image (worker spawns it via the host Docker socket) =="
+docker build -f services/agent-runtime/Dockerfile -t ai-sdlc/agent-runtime:dev . >/dev/null
+
+echo "== seed tenant Anthropic key into Vault (or fall back to fake mode) =="
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  $COMPOSE exec -T -e VAULT_ADDR=http://localhost:8200 -e VAULT_TOKEN="${VAULT_TOKEN:-root}" vault \
+    vault kv put secret/tenants/tenant-a/anthropic api_key="$ANTHROPIC_API_KEY" >/dev/null
+  echo "   real key seeded -> agent will make a real Haiku call"
+else
+  echo "   no ANTHROPIC_API_KEY -> agent runs in fake mode"
+fi
 
 echo "== start worker with the Gitea token =="
 GITEA_ADMIN_TOKEN="$TOKEN" $COMPOSE up -d --build workflow-worker
@@ -54,6 +68,11 @@ for _ in $(seq 1 40); do
   sleep 2
 done
 test -n "$ok" || { echo "FAIL: never reached awaiting_approval with a repo"; exit 1; }
+
+echo "== assert the Intake Analyst committed spec.yaml =="
+code=$(curl -s -o /dev/null -w "%{http_code}" \
+  -H "Authorization: token $TOKEN" "$GT/api/v1/repos/tenant-a/engagement-${EID:0:8}/contents/spec.yaml")
+echo "   spec.yaml HTTP $code"; test "$code" = "200"
 
 echo "== approve (principal-architect) =="
 code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$API/v1/engagements/$EID/spec/approve" \
