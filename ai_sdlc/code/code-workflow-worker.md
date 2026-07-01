@@ -20,6 +20,14 @@ Temporal worker service (`services/workflow-worker/`). Depends on [[code-shared-
 ## Module: `workflow_worker.activities`
 - `set_status(engagement_id, status)` — updates `engagements.status` (DB).
 - `provision_repo(engagement_id, tenant_id, name)` — creates a Gitea repo, stores `gitea_repo_url`, returns clone URL.
+- `run_intake(engagement_id, tenant_id, repo)` *(M3)* — fetches the tenant Anthropic key from Vault, spawns the Intake Analyst via `DockerJobRunner` (fake mode if no key). See [[code-agent-runtime]].
+
+## Module: `workflow_worker.jobrunner` *(M3)*
+- `JobSpec(image, env, network, name)` + `JobRunner` protocol.
+- `DockerJobRunner(client?, network?)` — runs the agent as a sibling container via the Docker API; waits, removes, raises on nonzero exit. The seam that lifts to K8s Jobs (M7). See [[job-runner-abstraction]].
+
+## Module: `workflow_worker.vault` *(M3)*
+- `get_tenant_anthropic_key(tenant_id)` — reads `secret/tenants/{id}/anthropic` (Vault KV v2).
 
 ## Module: `workflow_worker.gitea`
 - `create_repo(*, org, repo) -> clone_url` — httpx client; creates org (idempotent: 201/422) then a private auto-init repo under it. Uses `Settings.gitea_base_url` + `gitea_admin_token`.

@@ -9,6 +9,12 @@ updated: 2026-05-30
 
 Newest entries at the top.
 
+## 2026-07-01 — M3 JobRunner + agent execution ✅ (branch spine/m3)
+- Wrote [[spine-m3-agent-execution]]; executed directly (agents stall on downloads).
+- ✅ agent-runtime (ModelClient Fake+Anthropic Haiku, intake, Gitea commit, Dockerfile); ✅ Vault client + Vault in compose; ✅ JobRunner/DockerJobRunner; ✅ run_intake wired into the workflow; ✅ compose (docker socket) + e2e smoke.
+- 30 tests green; **live smoke (fake mode)**: create → provision → agent container writes spec.yaml (200) → awaiting_approval → approve → spec_approved. Real Haiku call via Vault-seeded key uses the same path. See [[m3-progress]], [[code-agent-runtime]].
+- Bug fixed: worker entrypoint must register `run_intake` (first smoke stalled in running_intake).
+
 ## 2026-07-01 — M2 Engagement lifecycle + Temporal ✅ (branch spine/m2)
 - Wrote [[spine-m2-engagement-temporal]]; executed (mix of subagent + direct, as background agents kept stalling on slow package downloads).
 - ✅ Task 1 worker scaffold+config+compose (`dd3d9e3`); ✅ Task 2 EngagementSpineWorkflow+activities, time-skipping test (`e43a4e8`); ✅ Task 3 Gitea client (`9573503`); ✅ Task 4 engagement endpoints (`5550046`) + decouple by name (`be27f6e`); ✅ Task 5 worker image + **live e2e smoke** (`bb9fc3b`).

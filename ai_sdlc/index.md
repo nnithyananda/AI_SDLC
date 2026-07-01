@@ -17,7 +17,7 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 
 ## Current focus
 > **Slice 1 of Phase 1: the Platform Spine (production-grade walking skeleton).**
-> **M0 ✅ · M1 (Auth) ✅ · M2 (Engagement lifecycle + Temporal) ✅** — M0/M1 on `main`; M2 complete on `spine/m2` (see [[m0-progress]], [[m1-progress]], [[m2-progress]]). Next: **M3 (JobRunner + Intake Analyst agent execution)**.
+> **M0 ✅ · M1 (Auth) ✅ · M2 (Engagement+Temporal) ✅ · M3 (Agent execution) ✅** — see [[m0-progress]], [[m1-progress]], [[m2-progress]], [[m3-progress]]. Next: **M4 (Audit hash-chain + MinIO)**.
 > See [[subproject-a-platform-spine]].
 
 ### Spine design
@@ -29,11 +29,12 @@ This vault tracks decisions, designs, and progress as we build the platform in s
 - 🔨 **[[spine-m0-bootstrap]]** — M0 full task plan ✅ executed
 
 ### Build progress & code knowledge base
-- 📈 **[[m0-progress]]** · **[[m1-progress]]** · **[[m2-progress]]** — milestone changelogs
-- 🔨 **[[spine-m1-auth]]** · **[[spine-m2-engagement-temporal]]** — milestone plans
+- 📈 **[[m0-progress]]** · **[[m1-progress]]** · **[[m2-progress]]** · **[[m3-progress]]** — milestone changelogs
+- 🔨 **[[spine-m1-auth]]** · **[[spine-m2-engagement-temporal]]** · **[[spine-m3-agent-execution]]** — milestone plans
 - 💻 **[[code-shared-package]]** — `ai_sdlc_shared` (config, models, db, auth)
-- 💻 **[[code-control-api]]** — control-api (health, auth, tenants, **engagements**)
-- 💻 **[[code-workflow-worker]]** — Temporal worker (workflow, activities, Gitea)
+- 💻 **[[code-control-api]]** — control-api (health, auth, tenants, engagements)
+- 💻 **[[code-workflow-worker]]** — Temporal worker (workflow, activities, Gitea, **JobRunner, Vault**)
+- 💻 **[[code-agent-runtime]]** — Intake Analyst agent (model, intake, Gitea commit)
 
 ## Sub-projects (Phase 1)
 - [[subproject-a-platform-spine]] ← building now
