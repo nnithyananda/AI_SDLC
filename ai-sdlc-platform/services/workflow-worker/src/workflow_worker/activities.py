@@ -29,3 +29,26 @@ async def provision_repo(engagement_id: str, tenant_id: str, name: str) -> str:
         )
         await session.commit()
     return clone_url
+
+
+@activity.defn
+async def run_intake(engagement_id: str, tenant_id: str, repo: str) -> None:
+    """Run the Intake Analyst agent in an isolated container (tenant-scoped key)."""
+    from ai_sdlc_shared.config import get_settings
+    from workflow_worker.jobrunner import DockerJobRunner, JobSpec
+    from workflow_worker.vault import get_tenant_anthropic_key
+
+    s = get_settings()
+    env = {
+        "AISDLC_TENANT_ID": tenant_id,
+        "AISDLC_REPO": repo,
+        "AISDLC_GITEA_BASE_URL": s.gitea_base_url,
+        "AISDLC_GITEA_ADMIN_TOKEN": s.gitea_admin_token,
+    }
+    try:
+        env["ANTHROPIC_API_KEY"] = get_tenant_anthropic_key(tenant_id)
+    except Exception:  # noqa: BLE001 - no key => agent runs in fake mode
+        env["AISDLC_FAKE_MODEL"] = "1"
+    DockerJobRunner(network=s.agent_network or None).run(
+        JobSpec(image=s.agent_image, env=env, name=f"intake-{engagement_id[:8]}")
+    )

@@ -4,10 +4,11 @@ from temporalio import workflow
 from temporalio.common import RetryPolicy
 
 with workflow.unsafe.imports_passed_through():
-    from workflow_worker.activities import provision_repo, set_status
+    from workflow_worker.activities import provision_repo, run_intake, set_status
 
 _RETRY = RetryPolicy(maximum_attempts=5)
 _TIMEOUT = timedelta(seconds=60)
+_INTAKE_TIMEOUT = timedelta(minutes=5)
 
 
 @workflow.defn
@@ -27,6 +28,18 @@ class EngagementSpineWorkflow:
             provision_repo,
             args=[engagement_id, tenant_id, name],
             start_to_close_timeout=_TIMEOUT,
+            retry_policy=_RETRY,
+        )
+        await workflow.execute_activity(
+            set_status,
+            args=[engagement_id, "running_intake"],
+            start_to_close_timeout=_TIMEOUT,
+            retry_policy=_RETRY,
+        )
+        await workflow.execute_activity(
+            run_intake,
+            args=[engagement_id, tenant_id, f"engagement-{engagement_id[:8]}"],
+            start_to_close_timeout=_INTAKE_TIMEOUT,
             retry_policy=_RETRY,
         )
         await workflow.execute_activity(
