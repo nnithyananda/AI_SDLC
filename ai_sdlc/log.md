@@ -9,6 +9,11 @@ updated: 2026-05-30
 
 Newest entries at the top.
 
+## 2026-07-01 — M2 Engagement lifecycle + Temporal ✅ (branch spine/m2)
+- Wrote [[spine-m2-engagement-temporal]]; executed (mix of subagent + direct, as background agents kept stalling on slow package downloads).
+- ✅ Task 1 worker scaffold+config+compose (`dd3d9e3`); ✅ Task 2 EngagementSpineWorkflow+activities, time-skipping test (`e43a4e8`); ✅ Task 3 Gitea client (`9573503`); ✅ Task 4 engagement endpoints (`5550046`) + decouple by name (`be27f6e`); ✅ Task 5 worker image + **live e2e smoke** (`bb9fc3b`).
+- 23 tests green; live smoke: created → awaiting_approval (real Gitea repo) → approve 202 → spec_approved. See [[m2-progress]], [[code-workflow-worker]].
+
 ## 2026-06-01 — M1 Auth & tenancy (branch spine/m1)
 - Wrote [[spine-m1-auth]] plan; executing subagent-driven on branch `spine/m1`.
 - ✅ Task 1 `shared.auth` JWT+Principal (`79d80fb`); ✅ Task 2 control-api auth deps (`8bbd7f7`); ✅ Task 3 tenant-scoped endpoint + RBAC matrix (`dd684d5`); ✅ Task 4 Keycloak realm import + live smoke (`616c2d3`).

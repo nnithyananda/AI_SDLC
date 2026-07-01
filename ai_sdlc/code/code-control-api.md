@@ -26,4 +26,13 @@ FastAPI control-plane service (`services/control-api/`). Depends on [[code-share
 - `GET /v1/whoami` (temporary) — echoes the authenticated principal.
 - Tests (Docker-free, RS256 + SQLite override): `test_auth_dep.py` (401 paths), `test_tenant_rbac.py` (200/403/403/401). Live token flow proven by `deploy/compose/smoke-auth.sh` against Keycloak.
 
-See [[m1-progress]]. *(Next: M2 engagement endpoints + Temporal.)*
+See [[m1-progress]].
+
+## Implemented in M2 (engagement lifecycle)
+- `control_api.deps.get_temporal_client()` — cached Temporal client (`Settings.temporal_target`).
+- Routes (`control_api.routes.engagements`):
+  - `POST /v1/engagements` `{name, tenant}` — role `tm`, `tenant == principal.tenant`; creates the engagement row and **starts `EngagementSpineWorkflow`** (by string name) → 201; cross-tenant → 403.
+  - `GET /v1/engagements/{id}` — tenant-scoped state (status, gitea_repo_url) → 200/403/404.
+  - `POST /v1/engagements/{id}/spec/approve` — role `principal-architect`; **signals** `spec_approved` → 202.
+- The control plane is **decoupled** from the worker (starts/signals by name, no import). Worker: [[code-workflow-worker]].
+- Tests: `test_engagements.py` (fake Temporal client + SQLite). Live thread: `smoke-engagement.sh`. See [[m2-progress]].
