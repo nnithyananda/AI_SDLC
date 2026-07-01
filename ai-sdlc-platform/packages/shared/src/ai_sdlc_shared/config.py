@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     temporal_task_queue: str = "engagement-spine"
     gitea_base_url: str = "http://localhost:3000"
     gitea_admin_token: str = ""
+    vault_addr: str = "http://localhost:8200"
+    vault_token: str = ""
+    agent_image: str = "ai-sdlc/agent-runtime:dev"
+    agent_network: str = ""
+    model_haiku: str = "claude-haiku-4-5-20251001"
 
 
 def get_settings() -> Settings:
