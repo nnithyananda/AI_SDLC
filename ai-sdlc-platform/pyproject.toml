@@ -9,6 +9,7 @@ members = ["packages/*", "services/*"]
 [tool.uv.sources]
 ai-sdlc-shared = { workspace = true }
 workflow-worker = { workspace = true }
+agent-runtime = { workspace = true }
 
 [tool.ruff]
 target-version = "py312"
