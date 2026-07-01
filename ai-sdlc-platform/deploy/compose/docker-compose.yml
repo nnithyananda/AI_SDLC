@@ -49,6 +49,23 @@ services:
         condition: service_healthy
     ports: ["7233:7233"]
 
+  workflow-worker:
+    build:
+      context: ../..
+      dockerfile: services/workflow-worker/Dockerfile
+    environment:
+      AISDLC_DATABASE_URL: ${AISDLC_DATABASE_URL}
+      AISDLC_TEMPORAL_TARGET: temporal:7233
+      AISDLC_GITEA_BASE_URL: http://gitea:3000
+      AISDLC_GITEA_ADMIN_TOKEN: ${GITEA_ADMIN_TOKEN}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_started
+      gitea:
+        condition: service_started
+
   control-api:
     build:
       context: ../..

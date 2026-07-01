@@ -7,6 +7,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY packages/shared/pyproject.toml packages/shared/pyproject.toml
 COPY services/control-api/pyproject.toml services/control-api/pyproject.toml
+COPY services/workflow-worker/pyproject.toml services/workflow-worker/pyproject.toml
 
 # Copy sources and migrations
 COPY packages/shared packages/shared

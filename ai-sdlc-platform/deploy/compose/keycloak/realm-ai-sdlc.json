@@ -51,7 +51,7 @@
       "emailVerified": true,
       "attributes": {"tenant": ["tenant-a"]},
       "credentials": [{"type": "password", "value": "alice", "temporary": false}],
-      "realmRoles": ["tm"]
+      "realmRoles": ["tm", "principal-architect"]
     },
     {
       "username": "bob", "enabled": true,
