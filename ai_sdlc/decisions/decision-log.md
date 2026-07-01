@@ -37,6 +37,14 @@ Every material decision made while planning the build, newest context at the bot
 | D12 | Prod scope for spine = **hardened spine + 2-tenant isolation proof + cross-tenant probe + mTLS** | = Approach 3 fully hardened; same single thread, hardened substance | [[tenant-isolation]] |
 | D13 | Track the build in an **Obsidian knowledge base** (this vault) | User directive — persistent decision/design tracking | this vault |
 
+## D — Frontend & repo structure
+
+| # | Decision | Rationale | Affects |
+|---|---|---|---|
+| D14 | **Single git repo, split into sibling project dirs** — rename `ai-sdlc-platform/` → `backend/` and add `frontend/` (React + Vite + TypeScript SPA). NOT two separate repos | Atomic contract changes (endpoint + generated client + UI in one commit) while the API is still moving; one CI + one vault. Frontend keeps its own node toolchain; OpenAPI is the clean seam | M5, [[spine-milestone-roadmap]] |
+| D15 | **Execute the rename + frontend scaffold at M5** (not now) | UI isn't due until M5; renaming mid-milestone gains nothing. Keep momentum on M3/M4 first | M5 |
+| D16 | Frontend contract + auth: **OpenAPI-generated typed client** (openapi-typescript/orval) + **Keycloak PKCE `web` client** (oidc-client-ts / keycloak-js) → same `get_principal`/`require` guards | Type-safe, drift-proof client; reuse the M1 auth model | M5, [[code-control-api]] |
+
 ## Open questions / TBD
 - Embedding model for RAG (deferred to [[subproject-d-knowledge-plane]])
 - Secondary model provider for failover (Phase 2)

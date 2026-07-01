@@ -37,7 +37,7 @@ ai-sdlc-platform/
 | **M2** | Engagement lifecycle + Temporal | `POST /v1/engagements` starts `EngagementSpineWorkflow`; states transition; approval signal resumes; Gitea repo provisioned | workflow-worker, Temporal, Gitea, engagement endpoints |
 | **M3** | JobRunner + agent execution | Worker spawns Intake Analyst via DockerJobRunner; Vault issues tenant key; agent writes spec.yaml to Gitea | JobRunner (Docker), Vault, agent-runtime, Anthropic call |
 | **M4** | Audit hash-chain + MinIO | Every step writes a hash-chained record; blobs in MinIO Object Lock; chain verify + replay tests pass | audit service, MinIO, Merkle job |
-| **M5** | CLI + Web UI | CLI & web drive the full thread: create → intake → approve → audit view | cli, web |
+| **M5** | CLI + Web UI | **Repo restructure** (rename `ai-sdlc-platform/`→`backend/`, add `frontend/` React+Vite+TS — decisions D14–D16) + CLI & web drive the full thread: create → intake → approve → audit view. OpenAPI-generated typed client; Keycloak PKCE web client | cli, frontend |
 | **M6** | Isolation probe + hardening | Cross-tenant probe is a CI gate; mTLS between services; egress allow-list test | isolation tests, mesh/certs, NetworkPolicy |
 | **M7** | Helm/K8s deploy + K8sJobRunner | `helm install` on kind passes smoke; agent runs as K8s Job; E2E nightly | helm charts, K8sJobRunner, kind smoke |
 
