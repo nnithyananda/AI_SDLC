@@ -1500,6 +1500,7 @@ version = "0.1.0"
 source = { editable = "services/workflow-worker" }
 dependencies = [
     { name = "ai-sdlc-shared" },
+    { name = "docker" },
     { name = "httpx" },
     { name = "temporalio" },
 ]
@@ -1516,6 +1517,7 @@ test = [
 requires-dist = [
     { name = "ai-sdlc-shared", editable = "packages/shared" },
     { name = "aiosqlite", marker = "extra == 'test'", specifier = ">=0.20" },
+    { name = "docker", specifier = ">=7" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.23" },

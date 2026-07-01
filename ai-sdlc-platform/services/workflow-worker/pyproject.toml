@@ -2,7 +2,7 @@
 name = "workflow-worker"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["ai-sdlc-shared", "temporalio>=1.7", "httpx>=0.27"]
+dependencies = ["ai-sdlc-shared", "temporalio>=1.7", "httpx>=0.27", "docker>=7"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pytest-asyncio>=0.23", "aiosqlite>=0.20", "respx>=0.21"]
