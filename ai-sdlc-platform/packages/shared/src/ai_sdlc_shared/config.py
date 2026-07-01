@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     oidc_issuer: str = "http://localhost:8080/realms/ai-sdlc"
     oidc_jwks_url: str = "http://localhost:8080/realms/ai-sdlc/protocol/openid-connect/certs"
     oidc_audience: str = "control-api"
+    temporal_target: str = "localhost:7233"
+    temporal_task_queue: str = "engagement-spine"
+    gitea_base_url: str = "http://localhost:3000"
+    gitea_admin_token: str = ""
 
 
 def get_settings() -> Settings:

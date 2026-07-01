@@ -29,6 +29,26 @@ services:
       - ./keycloak:/opt/keycloak/data/import:ro
     ports: ["8080:8080"]
 
+  gitea:
+    image: gitea/gitea:1.22
+    environment:
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__server__ROOT_URL: http://localhost:3000/
+    ports: ["3000:3000"]
+
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PWD: ${POSTGRES_PASSWORD}
+      POSTGRES_SEEDS: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["7233:7233"]
+
   control-api:
     build:
       context: ../..
@@ -38,10 +58,13 @@ services:
       AISDLC_OIDC_ISSUER: ${AISDLC_OIDC_ISSUER}
       AISDLC_OIDC_JWKS_URL: ${AISDLC_OIDC_JWKS_URL}
       AISDLC_OIDC_AUDIENCE: ${AISDLC_OIDC_AUDIENCE}
+      AISDLC_TEMPORAL_TARGET: ${AISDLC_TEMPORAL_TARGET}
     ports: ["8000:8000"]
     depends_on:
       postgres:
         condition: service_healthy
+      temporal:
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/readyz').status==200 else 1)\""]
       interval: 10s
